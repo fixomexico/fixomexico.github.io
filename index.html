@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixo — Elige Técnicos para tu Hogar en Ciudad Obregón</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --accent: #f59e0b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #2dd4bf);
+      display: inline-block;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #99f6e4;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+      max-width: 24ch;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 64ch;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+      box-shadow: 0 8px 20px -6px rgba(20, 184, 166, 0.55);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 0.8rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header { margin-bottom: 1.25rem; }
+
+    .section h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .step-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: #99f6e4;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .pro-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pro-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    .pro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .pro-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #ccfbf1;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .pro-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stars-box {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .stars {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .jobs-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pro-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .pro-comment {
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      padding: 0.7rem 0.85rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .pro-author {
+      display: block;
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      background: var(--surface);
+      transition: transform 0.2s ease;
+    }
+
+    .service-card:hover { transform: translateY(-2px); }
+
+    .service-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-box p, ul {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin-top: 0.4rem;
+    }
+
+    li { margin-bottom: 0.45rem; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio" onclick="showPage('inicio')">
+        <span class="brand-dot"></span>
+        <span>Fixo</span>
+      </a>
+      <div class="tabs">
+        <button class="tab-btn active" id="btn-inicio" onclick="showPage('inicio')">Inicio</button>
+        <button class="tab-btn" id="btn-como" onclick="showPage('como')">Cómo funciona</button>
+        <button class="tab-btn" id="btn-privacidad" onclick="showPage('privacidad')">Privacidad</button>
+        <button class="tab-btn" id="btn-terminos" onclick="showPage('terminos')">Términos</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <div class="page active" id="page-inicio">
+      <section class="hero">
+        <div class="badge">Ciudad Obregón, Cajeme, Sonora</div>
+        <h1>Compara profesionales, revisa reseñas y elige a quién contratar</h1>
+        <p>
+          En <strong>Fixo</strong> no te imponemos a nadie. Buscamos técnicos disponibles en tu zona de
+          Ciudad Obregón, te mostramos su calificación por estrellas, trabajos anteriores y comentarios
+          de otros clientes para que <strong>tú elijas</strong> al profesional que prefieras.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/5216440000000?text=Hola%20Fixo%2C%20quiero%20ver%20opciones%20de%20t%C3%A9cnicos%20para%20mi%20hogar" target="_blank" rel="noopener">
+            Pedir opciones por WhatsApp
+          </a>
+          <a class="btn-ghost" href="#como" onclick="showPage('como')">
+            Cómo funciona la elección
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Cómo funciona: tú tienes la decisión</h2>
+          <p class="section-subtitle">
+            Así es el flujo paso a paso desde que pides ayuda hasta que eliges a tu profesional:
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Cuéntanos qué necesitas</h3>
+            <p>
+              Indica el servicio (plomería, electricidad, aire acondicionado, albañilería o carpintería),
+              qué falla ocurre y tu colonia en Ciudad Obregón.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Compara perfiles disponibles</h3>
+            <p>
+              Revisa opciones activas en tu zona viendo sus <strong>estrellas</strong>, cantidad de
+              <strong>trabajos anteriores</strong> y <strong>comentarios</strong> de clientes pasados.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Tú eliges a qué profesional quieres</h3>
+            <p>
+              Escoges libremente al técnico que más confianza te dé según su experiencia, historial y
+              disponibilidad antes de coordinar el servicio.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Atención y tu reseña</h3>
+            <p>
+              Se atiende el trabajo acordado y, al terminar, puedes dejar tu calificación y comentario
+              para ayudar a otros vecinos.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>¿Qué puedes comparar antes de elegir?</h3>
+          <ul>
+            <li><strong>Calificación por estrellas:</strong> Promedio de evaluaciones recibidas en servicios completados.</li>
+            <li><strong>Trabajos anteriores:</strong> Historial y tipo de reparaciones o mantenimientos realizados previamente.</li>
+            <li><strong>Comentarios de clientes:</strong> Opiniones reales sobre puntualidad, claridad en el diagnóstico y trato.</li>
+            <li><strong>Cobertura y disponibilidad:</strong> Que atienda en tu sector de Ciudad Obregón y en horarios compatibles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Ejemplo de cómo se comparan los perfiles</h2>
+          <p class="section-subtitle">
+            Así se presenta la información de referencia para que elijas con claridad (ejemplos ilustrativos):
+          </p>
+        </div>
+
+        <div class="pro-grid">
+          <div class="pro-card">
+            <div>
+              <div class="pro-top">
+                <div>
+                  <span class="pro-role">Plomería</span>
+                  <div class="pro-name">Carlos M. — Perfil de ejemplo</div>
+                </div>
+                <div class="stars-box">
+                  <span class="stars">★★★★★ 4.9</span>
+                  <span class="jobs-count">38 trabajos anteriores</span>
+                </div>
+              </div>
+              <p class="pro-meta"><strong>Trabajos previos:</strong> Fugas en tarjas, cambio de llaves, tinacos y tubería.</p>
+            </div>
+            <div class="pro-comment">
+              "Llegó a tiempo, detectó la fuga rápido y dejó todo limpio."
+              <span class="pro-author">— Cliente en Col. Plano Oriente</span>
+            </div>
+          </div>
+
+          <div class="pro-card">
+            <div>
+              <div class="pro-top">
+                <div>
+                  <span class="pro-role">Aire acondicionado</span>
+                  <div class="pro-name">Eduardo R. — Perfil de ejemplo</div>
+                </div>
+                <div class="stars-box">
+                  <span class="stars">★★★★★ 4.8</span>
+                  <span class="jobs-count">54 trabajos anteriores</span>
+                </div>
+              </div>
+              <p class="pro-meta"><strong>Trabajos previos:</strong> Lavado de minisplits, revisión de enfriamiento y diagnóstico.</p>
+            </div>
+            <div class="pro-comment">
+              "Explicó bien qué tenía el equipo y volvió a enfriar excelente."
+              <span class="pro-author">— Cliente en Col. Centro / Cajeme</span>
+            </div>
+          </div>
+
+          <div class="pro-card">
+            <div>
+              <div class="pro-top">
+                <div>
+                  <span class="pro-role">Electricidad</span>
+                  <div class="pro-name">Daniela V. — Perfil de ejemplo</div>
+                </div>
+                <div class="stars-box">
+                  <span class="stars">★★★★☆ 4.7</span>
+                  <span class="jobs-count">27 trabajos anteriores</span>
+                </div>
+              </div>
+              <p class="pro-meta"><strong>Trabajos previos:</strong> Cambios de contactos, apagadores, lámparas y revisión de circuitos.</p>
+            </div>
+            <div class="pro-comment">
+              "Muy ordenada y atenta, resolvió el problema sin rodeos."
+              <span class="pro-author">— Cliente en Col. Russo Vogel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Especialidades disponibles</h2>
+          <p class="section-subtitle">
+            Servicios para el hogar que puedes solicitar y comparar en Ciudad Obregón, Sonora:
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <strong>Plomería</strong>
+            <p>Fugas, llaves, tarjas, sanitarios, tinacos e instalaciones hidráulicas.</p>
+          </div>
+          <div class="service-card">
+            <strong>Electricidad</strong>
+            <p>Fallas eléctricas, contactos, apagadores, iluminación y tableros.</p>
+          </div>
+          <div class="service-card">
+            <strong>Aire acondicionado</strong>
+            <p>Limpieza, mantenimiento preventivo, revisión de enfriamiento y diagnóstico.</p>
+          </div>
+          <div class="service-card">
+            <strong>Albañilería</strong>
+            <p>Reparación de muros, pisos, recubrimientos, impermeabilización y detalles de obra.</p>
+          </div>
+          <div class="service-card">
+            <strong>Carpintería</strong>
+            <p>Puertas, cerraduras, closets, bisagras y reparaciones en madera.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Cobertura y contacto</h2>
+          <p class="section-subtitle">Información general de atención en Ciudad Obregón, Sonora:</p>
+        </div>
+        <p><strong>Ubicación:</strong> Ciudad Obregón, municipio de Cajeme, Sonora, México.</p>
+        <p><strong>Horario de referencia:</strong> Lunes a viernes de 8:00 a.m. a 6:00 p.m. (sujeto a disponibilidad y programación).</p>
+        <p><strong>Correo de contacto:</strong> <strong>TU_CORREO@EJEMPLO.COM</strong></p>
+        <p><strong>Teléfono / WhatsApp:</strong> <strong>+52 644 000 0000</strong></p>
+      </section>
+    </div>
+
+    <!-- CÓMO FUNCIONA -->
+    <div class="page" id="page-como">
+      <section class="section">
+        <div class="section-header">
+          <h2>Detalle de cómo eliges a tu profesional en Fixo</h2>
+          <p class="section-subtitle">
+            Transparencia en la comparación y selección del técnico:
+          </p>
+        </div>
+        <ul>
+          <li><strong>1. Solicitud inicial:</strong> Nos indicas qué necesitas reparar o mantener y tu zona en Ciudad Obregón.</li>
+          <li><strong>2. Comparativa de opciones:</strong> Revisas estrellas, número de trabajos anteriores y comentarios de otros usuarios para comparar alternativas disponibles.</li>
+          <li><strong>3. Elección del usuario:</strong> Tú decides a qué profesional quieres elegir para que se coordine el servicio.</li>
+          <li><strong>4. Evaluación final:</strong> Tras el servicio, puedes calificar y comentar tu experiencia. La disponibilidad, diagnóstico, tiempos y tarifas dependen de cada caso y del profesional elegido.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- AVISO DE PRIVACIDAD -->
+    <div class="page" id="page-privacidad">
+      <section class="section">
+        <h2>Aviso de Privacidad — Fixo</h2>
+        <p class="section-subtitle"><strong>Última actualización:</strong> Diciembre de 2026</p>
+        <p>
+          <strong>Fixo</strong>, con operación en Ciudad Obregón, Sonora, México, es responsable del tratamiento
+          de los datos personales que usted proporcione a través de nuestros canales de contacto y mensajería.
+        </p>
+        <ul>
+          <li><strong>Datos recabados:</strong> Nombre o alias, número de teléfono o identificador de WhatsApp, colonia o referencia general de ubicación en Ciudad Obregón y descripción del servicio solicitado.</li>
+          <li><strong>Finalidad:</strong> Atender solicitudes de información o coordinación de servicios para el hogar y dar seguimiento.</li>
+          <li><strong>No comercialización:</strong> No vendemos sus datos personales a terceros.</li>
+          <li><strong>Derechos ARCO:</strong> Para acceso, rectificación, cancelación u oposición, escriba a <strong>TU_CORREO@EJEMPLO.COM</strong>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- TÉRMINOS -->
+    <div class="page" id="page-terminos">
+      <section class="section">
+        <h2>Términos y Condiciones — Fixo</h2>
+        <p class="section-subtitle"><strong>Última actualización:</strong> Diciembre de 2026</p>
+        <ul>
+          <li><strong>Naturaleza del servicio:</strong> Fixo facilita la consulta y coordinación de servicios de mantenimiento y reparación en el hogar en Ciudad Obregón, Sonora, permitiendo al usuario comparar perfiles y elegir al profesional de su preferencia según disponibilidad.</li>
+          <li><strong>Responsabilidad del usuario:</strong> El usuario debe brindar información veraz sobre el servicio requerido y condiciones seguras de acceso al domicilio.</li>
+          <li><strong>Mensajería:</strong> Al contactar a Fixo por WhatsApp o medios digitales, acepta recibir respuestas vinculadas a su solicitud.</li>
+          <li><strong>Contacto:</strong> Dudas o aclaraciones en <strong>TU_CORREO@EJEMPLO.COM</strong>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Fixo — Ciudad Obregón, Sonora, México</span>
+    <div>
+      <a onclick="showPage('como')">Cómo funciona</a> ·
+      <a onclick="showPage('privacidad')">Privacidad</a> ·
+      <a onclick="showPage('terminos')">Términos</a>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('page-' + name);
+      if (target) target.classList.add('active');
+      const btn = document.getElementById('btn-' + name);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
